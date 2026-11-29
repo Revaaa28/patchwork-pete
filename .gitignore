@@ -5,3 +5,7 @@ node_modules/
 
 # NOTE: /.kiro is intentionally NOT ignored.
 # Kiroween requires the /.kiro directory (specs, steering, hooks) in the repo.
+
+# Video side work (frames, renders, QC stills) — lives on disk only,
+# never committed; the frozen video master is referenced by path.
+design-preview/
