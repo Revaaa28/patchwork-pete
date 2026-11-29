@@ -436,7 +436,16 @@ function render(payload) {
   }
 
   if (payload.home) {
-    $('homeLabel').innerHTML = `🏠 Pete lives in <b>${escapeHtml(payload.home.name)}</b> — his face wears its weather and his stitched lungs breathe its air.`;
+    // Same honesty as the diary: only claim the face/lungs live in that
+    // place while those organs are actually answering.
+    const faceWears = !!(payload.organs && payload.organs.mood && payload.organs.mood.ok);
+    const lungsBreathe = !!(payload.organs && payload.organs.lungs && payload.organs.lungs.ok);
+    const homeBits = [];
+    if (faceWears) homeBits.push('his face wears its weather');
+    if (lungsBreathe) homeBits.push('his stitched lungs breathe its air');
+    $('homeLabel').innerHTML = homeBits.length
+      ? `🏠 Pete lives in <b>${escapeHtml(payload.home.name)}</b> — ${homeBits.join(' and ')}.`
+      : `🏠 Pete lives in <b>${escapeHtml(payload.home.name)}</b>.`;
     $('homeStatus').innerHTML = `Pete currently lives in <b>${escapeHtml(payload.home.name)}</b>. Pick another place any time — he will pack his stitches and move in there instead.`;
   } else {
     $('homeLabel').textContent = 'Pete has no home yet — choose where he lives, and his face and lungs will wake up there.';

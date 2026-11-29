@@ -307,8 +307,7 @@ button.speak.haunting{border-color:var(--amethyst);color:#efe6ff;box-shadow:0 0 
 .guide-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
   background:rgba(4,4,8,.72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .guide-overlay[hidden]{display:none}
-.guide-card{width:min(560px,94vw);background:var(--glass-bright);border:1px solid rgba(212,175,55,.45);border-radius:20px;
-  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+.guide-card{width:min(560px,94vw);background:linear-gradient(165deg,#171522,#100e18 60%,#14121f);border:1px solid rgba(212,175,55,.45);border-radius:20px;
   box-shadow:0 34px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.16);padding:26px 26px 20px;position:relative}
 .guide-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.18);border-radius:15px;pointer-events:none}
 .guide-step-label{font-size:11px;letter-spacing:2.6px;text-transform:uppercase;color:var(--gold);text-align:center}
