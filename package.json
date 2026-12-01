@@ -2,14 +2,17 @@
   "dependencies": {
     "express": "^4.19.2"
   },
-  "description": "Patchwork Pete \u2014 a virtual pet sewn from live, incompatible APIs. Kiroween 2026, Frankenstein category.",
+  "description": "Patchwork Pete — a virtual pet sewn from live, incompatible APIs. Kiroween 2026, Frankenstein category.",
   "license": "MIT",
   "main": "server.js",
   "name": "patchwork-pete",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/state.test.js test/organs.test.js test/resilience.test.js test/dead-organs.test.js test/phrases.test.js test/fallbacks.test.js test/melody.test.js test/menu-data.test.js"
+    "test": "node --test test/state.test.js test/organs.test.js test/resilience.test.js test/dead-organs.test.js test/phrases.test.js test/fallbacks.test.js test/melody.test.js test/menu-data.test.js test/state-properties.test.js"
   },
   "type": "commonjs",
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "devDependencies": {
+    "fast-check": "^4.11.0"
+  }
 }
