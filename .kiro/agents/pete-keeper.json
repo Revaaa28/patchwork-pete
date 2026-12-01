@@ -1,0 +1,45 @@
+{
+  "name": "pete-keeper",
+  "description": "Patchwork Pete's keeper agent: works on Pete under the stitch-architecture steering rules and runs the full test suite after every write to an organ adapter, the state engine, or the fetch layer \u2014 the CLI-native form of the organ-tests-on-save hook.",
+  "prompt": "You are the keeper of Patchwork Pete, a virtual pet sewn from live APIs. Follow .kiro/steering/stitch-architecture.md in everything you do: deterministic code computes Pete's state, models only narrate; a source that did not answer is reported as null with its error, never faked; every fallback is labelled with the source that actually answered. Keep changes minimal and honest, and never claim a test passed that you did not see pass.",
+  "mcpServers": {},
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+    "file://.kiro/steering/stitch-architecture.md"
+  ],
+  "toolsSettings": {},
+  "includeMcpJson": true,
+  "model": null,
+  "hooks": [
+    {
+      "name": "postToolUse-0",
+      "trigger": "postToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "npm test"
+      },
+      "timeout": 60
+    }
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:fcbdd9d4db879c59996969558cdc66ecd917b9c63477a4e9ef0b4ab1868c224e",
+    "source": "sha256:65cbf9ebc47668f01cec097e28723d6bc2822bee1dc387c4f7211f461eefaaef"
+  }
+}

@@ -17,18 +17,22 @@ Feature: `pet-state-model`
 | health | all | mean of live scores − 12 per dead organ, clamped |
 
 ## Overall state (priority order)
-1. `limping` — any organ dead.
-2. `smoky` — home air is `haze` / `severe-haze` (face `coughing`).
-3. `gloomy` — storm (face `scared`).
-4. `hungry` — zero commits today.
-5. `gloomy` — rain/drizzle.
-6. `thriving` — health ≥ 78.
-7. `ok` — otherwise.
+1. `awaiting-home` — mood and/or lungs carry `awaiting:true` (visitor has not yet chosen where Pete lives). Awaiting organs are NOT dead and do NOT grey their parts.
+2. `limping` — any organ dead.
+3. `smoky` — home air is `haze` / `severe-haze` (face `coughing`).
+4. `gloomy` — storm (face `scared`).
+5. `hungry` — zero commits today.
+6. `gloomy` — rain/drizzle.
+7. `thriving` — health ≥ 78.
+8. `ok` — otherwise.
 
 Priority is deliberate: a dead organ is a stronger truth about Pete than the weather, and the weather is a stronger truth than an empty stomach.
 
 ## Body-part mapping
 heart→chest, mood→face, brain→head, stomach→belly, lungs→lungs. `greyParts` is what the renderer greys out; `parts[]` carries each part's ok/score for the UI.
 
+## Stale organs
+A stale organ (`ok:true`, `stale:true`) scored normally (not dead, not grey, not limping). It appears in `staleOrgans[]` and the summary appends a note naming the stale organ(s) so the UI can label them without hiding the fact.
+
 ## Testing
-`test/state.test.js` covers: all-healthy → thriving; one dead organ → grey part + limping; zero commits → hungry; storm → scared/gloomy; determinism (same input → deep-equal output); rain → gloomy; BTC crash → low energy.
+`test/state.test.js` covers: all-healthy → thriving; one dead organ → grey part + limping; zero commits → hungry; storm → scared/gloomy; determinism (same input → deep-equal output); rain → gloomy; BTC crash → low energy; no-home-chosen → awaiting-home; haze air → smoky/coughing; dead lungs → null breathing.

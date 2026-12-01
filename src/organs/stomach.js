@@ -5,6 +5,9 @@
 // home's timezone, which Open-Meteo reports alongside its readings).
 // No home chosen -> UTC, honestly.
 //
+// No-fallback rule: if the GitHub API does not answer, the stomach reports
+// the error and Pete's hunger is unknown — a commit count is never invented.
+//
 // Reality check (verified live 2026-11-17): the GitHub events feed no longer
 // includes the commits array in PushEvent payloads (only push_id/ref/head/
 // before) — and worse, the feed itself lags badly: at 08:53 UTC the public

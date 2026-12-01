@@ -10,6 +10,12 @@
 // ONLY when FIRMS_MAP_KEY is set in the environment (FIRMS needs a free
 // key). Without a key the organ works fully on Open-Meteo AQ alone, and the
 // FIRMS field is reported as null with a note — never faked, never guessed.
+//
+// Fallback: if Open-Meteo AQ fails and WAQI_TOKEN is set, the organ retries
+// against the WAQI geo feed (waqi.info), which reports real station readings
+// and a US EPA AQI. WAQI gives no IANA timezone, so the timezone field stays
+// null rather than being invented — the same honesty constraint that governs
+// every other organ reading applies here.
 const { fetchJson, makeKeyedCache } = require('../fetchJson');
 const { normalizeLocation, locationKey } = require('../location');
 

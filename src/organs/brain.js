@@ -5,6 +5,8 @@
 // honestly a new Pete with an empty head until he is taught again).
 // "Teach Pete" (force) always pulls a NEW article; a plain read reuses the
 // most recent fact instead of silently swapping what Pete knows.
+// No-fallback rule: if Wikipedia does not answer, the brain reports the error
+// and Pete has no fact — one is never invented for him.
 const { fetchJson } = require('../fetchJson');
 
 const URL = 'https://en.wikipedia.org/api/rest_v1/page/random/summary';
